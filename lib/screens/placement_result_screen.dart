@@ -102,6 +102,11 @@ class _PlacementResultViewState extends State<PlacementResultView> {
       if (saved['level']?.toString().toUpperCase() != widget.level.toUpperCase()) {
         throw Exception('Le niveau calculé par le serveur ne correspond pas au résultat affiché.');
       }
+
+      // Le backend enregistre le résultat avec Firebase Admin. On confirme aussi
+      // le niveau sur le document utilisateur côté client afin que le StreamBuilder
+      // d'AuthGate détecte immédiatement placementCompleted=true et ouvre le dashboard.
+      await FirestoreService.instance.saveLevel(widget.level);
       await FirestoreService.instance.touchStreak();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
