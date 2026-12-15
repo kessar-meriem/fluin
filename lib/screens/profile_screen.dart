@@ -63,6 +63,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
   }
 
+  static const _menuTranslations = <String, Map<String, String>>{
+    'fr': {'menu': 'Menu', 'sessions': "Sessions d'étude", 'progress': 'Suivi pédagogique', 'privacy': 'Confidentialité et données'},
+    'en': {'menu': 'Menu', 'sessions': 'Study sessions', 'progress': 'Learning progress', 'privacy': 'Privacy and data'},
+    'ar': {'menu': 'القائمة', 'sessions': 'جلسات الدراسة', 'progress': 'التقدم التعليمي', 'privacy': 'الخصوصية والبيانات'},
+    'de': {'menu': 'Menü', 'sessions': 'Lernsitzungen', 'progress': 'Lernfortschritt', 'privacy': 'Datenschutz und Daten'},
+    'es': {'menu': 'Menú', 'sessions': 'Sesiones de estudio', 'progress': 'Progreso de aprendizaje', 'privacy': 'Privacidad y datos'},
+    'it': {'menu': 'Menu', 'sessions': 'Sessioni di studio', 'progress': 'Progresso di apprendimento', 'privacy': 'Privacy e dati'},
+    'pt': {'menu': 'Menu', 'sessions': 'Sessões de estudo', 'progress': 'Progresso de aprendizagem', 'privacy': 'Privacidade e dados'},
+    'ru': {'menu': 'Меню', 'sessions': 'Учебные занятия', 'progress': 'Учебный прогресс', 'privacy': 'Конфиденциальность и данные'},
+    'tr': {'menu': 'Menü', 'sessions': 'Çalışma oturumları', 'progress': 'Öğrenme ilerlemesi', 'privacy': 'Gizlilik ve veriler'},
+    'ja': {'menu': 'メニュー', 'sessions': '学習セッション', 'progress': '学習の進捗', 'privacy': 'プライバシーとデータ'},
+    'zh': {'menu': '菜单', 'sessions': '学习记录', 'progress': '学习进度', 'privacy': '隐私与数据'},
+  };
+
+  String _menuText(String key) =>
+      _menuTranslations[_settings.localeCode]?[key] ?? _menuTranslations['en']![key]!;
+
   static const _languages = {
     'en': 'English', 'fr': 'Français', 'de': 'Deutsch', 'es': 'Español',
     'it': 'Italiano', 'pt': 'Português', 'ru': 'Русский', 'tr': 'Türkçe',
@@ -86,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             title: Text(l10n.profile),
             actions: [
               PopupMenuButton<String>(
-                tooltip: 'Menu',
+                tooltip: _menuText('menu'),
                 onSelected: (value) {
                   switch (value) {
                     case 'sessions':
@@ -103,13 +120,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 itemBuilder: (context) => const [
                   PopupMenuItem(value: 'sessions', child: ListTile(
                     dense: true, leading: Icon(Icons.storage_outlined),
-                    title: Text('Sessions locales (SQLite)'))),
+                    title: Text(_menuText('sessions')))),
                   PopupMenuItem(value: 'progress', child: ListTile(
                     dense: true, leading: Icon(Icons.insights_outlined),
-                    title: Text('Suivi pédagogique'))),
+                    title: Text(_menuText('progress')))),
                   PopupMenuItem(value: 'privacy', child: ListTile(
                     dense: true, leading: Icon(Icons.shield_outlined),
-                    title: Text('Confidentialité et données'))),
+                    title: Text(_menuText('privacy')))),
                 ],
               ),
             ],
