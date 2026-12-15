@@ -1,0 +1,125 @@
+{
+    "streak": "Série",
+    "profile": "Profil",
+    "progress": "Progrès",
+    "learn": "Apprendre",
+    "logout": "Se déconnecter",
+    "hearts": "Cœurs",
+    "games": "Jeux",
+    "chooseAvatar": "Choisis ton avatar",
+    "home": "Accueil",
+    "settings": "PARAMÈTRES",
+    "currentLevel": "Niveau actuel",
+    "changeAvatar": "Changer d’avatar",
+    "nativeLanguage": "Langue de l’interface",
+    "welcomeTitle3": "Apprends en t'amusant.",
+    "welcomeBadge3": "JOUE ET PROGRESSE",
+    "welcomeSubtitle2": "Enrichis ton vocabulaire, maîtrise la grammaire et perfectionne ton accent avec des leçons immersives.",
+    "welcomeBadge1": "APPRENDRE AVEC FluIngua",
+    "welcomeTitle2": "Lis, écoute et maîtrise.",
+    "welcomeNext": "Suivant",
+    "welcomeStart": "Commencer",
+    "welcomeSubtitle3": "Des mini-jeux pour réviser, des séries à maintenir et de l'XP à gagner.",
+    "welcomeBadge2": "APPRENDS À TON RYTHME",
+    "welcomeSubtitle1": "Des leçons courtes, des exercices ludiques et de vrais progrès conçus pour s'intégrer à ton quotidien.",
+    "welcomeTitle1": "Apprends. Joue. Progresse.",
+    "loginBadge": "BON RETOUR !",
+    "loginTitle": "Ravi de te revoir",
+    "loginSubtitle": "Continue là où tu t'étais arrêté.",
+    "emailLabel": "Adresse e-mail",
+    "emailHint": "Votre adresse e-mail",
+    "passwordLabel": "Mot de passe",
+    "passwordHint": "8 caractères minimum",
+    "forgotPassword": "Mot de passe oublié ?",
+    "loginButton": "Se connecter",
+    "noAccount": "Pas encore de compte ?",
+    "signupLink": "S'inscrire",
+    "errorLabel": "Erreur",
+    "resetEmailPrompt": "Saisis ton e-mail puis réessaie.",
+    "resetEmailSent": "E-mail de réinitialisation envoyé.",
+    "profileLoadError": "Erreur de chargement du profil : {error}",
+    "learner": "Apprenant",
+    "level": "Niveau",
+    "record": "Record",
+    "wordsMastered": "Mots maîtrisés",
+    "rewards": "Récompenses",
+    "noBadges": "Gagne de l’XP pour débloquer des badges !",
+    "darkMode": "Mode sombre (bêta)",
+    "soundTitle": "Son et prononciation",
+    "soundSubtitle": "Lecture audio automatique des mots",
+    "dailyReminder": "Rappel quotidien ({time})",
+    "reminderTime": "Heure du rappel",
+    "reminderError": "Impossible de programmer le rappel. Vérifie que les notifications sont autorisées.",
+    "rescheduleError": "Impossible de reprogrammer le rappel.",
+    "downloadedAudio": "Audios téléchargés",
+    "audioSize": "{size} Ko sur l’appareil",
+    "clear": "Vider",
+    "tracking": "Mon suivi pédagogique",
+    "trackingSubtitle": "Scores, temps d’apprentissage et progression",
+    "account": "Compte",
+    "accountDetails": "Détails du compte",
+    "changePassword": "Changer le mot de passe",
+    "privacyData": "Confidentialité et données",
+    "@profileLoadError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "@dailyReminder": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "@audioSize": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "hello": "BONJOUR 👋",
+    "dashSubtitle": "Prêt à progresser en anglais aujourd’hui ?",
+    "yourLevel": "TON NIVEAU ACTUEL",
+    "notSet": "Non défini",
+    "keepGoing": "Continue à apprendre pour atteindre le niveau suivant !",
+    "yourStats": "TES STATISTIQUES",
+    "days": "{count} jours",
+    "studyToday": "Temps étudié aujourd’hui",
+    "continuePath": "CONTINUE TON PARCOURS",
+    "nextLessonQ": "Prêt pour ta prochaine leçon ?",
+    "exploreUnits": "Découvre tes unités et continue à améliorer ton anglais.",
+    "startLearning": "Commencer à apprendre",
+    "notSignedIn": "Utilisateur non connecté.",
+    "pathTitle": "TON PARCOURS",
+    "learnSubtitle": "Poursuivez votre parcours en anglais.",
+    "levelNow": "Votre niveau actuel : {level}",
+    "loadError": "Erreur : {error}",
+    "noLevels": "Aucun niveau trouvé.",
+    "levelLocked": "Ce niveau est verrouillé. Termine le niveau précédent.",
+    "yourLevelBadge": "VOTRE NIVEAU",
+    "@days": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "@levelNow": {
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
+    },
+    "@loadError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    }
+}

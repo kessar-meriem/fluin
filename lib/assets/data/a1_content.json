@@ -1,0 +1,108 @@
+{
+  "level": {
+    "id": "A1",
+    "name": "Level 1 : A1",
+    "description": "Les bases de l'anglais pour communiquer au quotidien.",
+    "order": 1,
+    "isLocked": false,
+    "units": [
+      {
+        "id": "A1_U1",
+        "title": "English Foundations",
+        "description": "Les pronoms personnels, les nombres, les jours de la semaine et les mois.",
+        "order": 1,
+        "isLocked": false,
+        "modules": [
+          {
+            "id": "A1_U1_M1",
+            "title": "Les pronoms personnels (I, you, he, she…)",
+            "topic": "Personal pronouns: I, you, he, she, it, we, they",
+            "type": "grammar",
+            "duration": "6 min",
+            "order": 1,
+            "isLocked": false
+          },
+          {
+            "id": "A1_U1_M2",
+            "title": "Les nombres de 1 à 10 000",
+            "topic": "Numbers from 1 to 10,000 and how to form compound numbers",
+            "type": "vocabulary",
+            "duration": "8 min",
+            "order": 2,
+            "isLocked": true
+          },
+          {
+            "id": "A1_U1_M3",
+            "title": "Les jours et les 12 mois",
+            "topic": "Days of the week and the twelve months",
+            "type": "listening",
+            "duration": "7 min",
+            "order": 3,
+            "isLocked": true
+          }
+        ]
+      },
+      {
+        "id": "A1_U2",
+        "title": "First Contacts",
+        "description": "Saluer, prendre congé et faire connaissance lors d'une première rencontre.",
+        "order": 2,
+        "isLocked": true,
+        "modules": [
+          {
+            "id": "A1_U2_M1",
+            "title": "Les salutations et les présentations",
+            "topic": "Greetings, introductions and polite expressions",
+            "type": "grammar",
+            "duration": "6 min",
+            "order": 1,
+            "isLocked": true
+          },
+          {
+            "id": "A1_U2_M2",
+            "title": "Le vocabulaire des salutations et présentations",
+            "topic": "Vocabulary for greetings, introductions and polite expressions",
+            "type": "vocabulary",
+            "duration": "6 min",
+            "order": 2,
+            "isLocked": true
+          },
+          {
+            "id": "A1_U2_M3",
+            "title": "Écouter un premier dialogue de présentation",
+            "topic": "Listening: a first meeting, greetings and introductions",
+            "type": "listening",
+            "duration": "7 min",
+            "order": 3,
+            "isLocked": true
+          }
+        ]
+      },
+      {
+        "id": "A1_U3",
+        "title": "All About You",
+        "description": "Donner des informations personnelles.",
+        "order": 3,
+        "isLocked": true,
+        "modules": [
+          {
+            "id": "A1_U3_M1",
+            "title": "Questions personnelles",
+            "type": "grammar",
+            "duration": "5 min",
+            "order": 1,
+            "isLocked": true
+          },
+          {
+            "id": "A1_U3_M2",
+            "title": "Les Métiers",
+            "type": "vocabulary",
+            "duration": "3 min",
+            "order": 2,
+            "isLocked": true
+          }
+        ]
+      }
+    ]
+  }
+}

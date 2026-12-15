@@ -1,0 +1,392 @@
+[
+ {
+  "id": "p1",
+  "level": "A1",
+  "prompt": "She ___ a student.",
+  "options": [
+   "am",
+   "is",
+   "are"
+  ],
+  "answerIndex": 1,
+  "topic": "verb be",
+  "order": 1
+ },
+ {
+  "id": "p2",
+  "level": "A1",
+  "prompt": "I have ___ apple.",
+  "options": [
+   "a",
+   "an",
+   "the"
+  ],
+  "answerIndex": 1,
+  "topic": "articles",
+  "order": 2
+ },
+ {
+  "id": "p3",
+  "level": "A1",
+  "prompt": "He ___ football every Sunday.",
+  "options": [
+   "play",
+   "plays",
+   "playing"
+  ],
+  "answerIndex": 1,
+  "topic": "present simple",
+  "order": 3
+ },
+ {
+  "id": "p4",
+  "level": "A1",
+  "prompt": "What ___ your name?",
+  "options": [
+   "is",
+   "are",
+   "do"
+  ],
+  "answerIndex": 0,
+  "topic": "questions with be",
+  "order": 4
+ },
+ {
+  "id": "p5",
+  "level": "A1",
+  "prompt": "They ___ from Spain.",
+  "options": [
+   "is",
+   "are",
+   "am"
+  ],
+  "answerIndex": 1,
+  "topic": "verb be",
+  "order": 5
+ },
+ {
+  "id": "p6",
+  "level": "A1",
+  "prompt": "This is my sister. ___ name is Anna.",
+  "options": [
+   "His",
+   "Her",
+   "She"
+  ],
+  "answerIndex": 1,
+  "topic": "possessive adjectives",
+  "order": 6
+ },
+ {
+  "id": "p7",
+  "level": "A2",
+  "prompt": "Yesterday I ___ to the cinema.",
+  "options": [
+   "go",
+   "goed",
+   "went"
+  ],
+  "answerIndex": 2,
+  "topic": "past simple",
+  "order": 7
+ },
+ {
+  "id": "p8",
+  "level": "A2",
+  "prompt": "This book is ___ than that one.",
+  "options": [
+   "more good",
+   "better",
+   "best"
+  ],
+  "answerIndex": 1,
+  "topic": "comparatives",
+  "order": 8
+ },
+ {
+  "id": "p9",
+  "level": "A2",
+  "prompt": "Look! It ___ now.",
+  "options": [
+   "rains",
+   "is raining",
+   "rained"
+  ],
+  "answerIndex": 1,
+  "topic": "present continuous",
+  "order": 9
+ },
+ {
+  "id": "p10",
+  "level": "A2",
+  "prompt": "There ___ two apples on the table.",
+  "options": [
+   "is",
+   "are",
+   "be"
+  ],
+  "answerIndex": 1,
+  "topic": "there is / there are",
+  "order": 10
+ },
+ {
+  "id": "p11",
+  "level": "A2",
+  "prompt": "I usually ___ breakfast at 7 o'clock.",
+  "options": [
+   "have",
+   "am having",
+   "had"
+  ],
+  "answerIndex": 0,
+  "topic": "present simple routines",
+  "order": 11
+ },
+ {
+  "id": "p12",
+  "level": "A2",
+  "prompt": "We ___ TV when the phone rang.",
+  "options": [
+   "watched",
+   "were watching",
+   "are watching"
+  ],
+  "answerIndex": 1,
+  "topic": "past continuous",
+  "order": 12
+ },
+ {
+  "id": "p13",
+  "level": "B1",
+  "prompt": "I ___ in London since 2020.",
+  "options": [
+   "live",
+   "lived",
+   "have lived"
+  ],
+  "answerIndex": 2,
+  "topic": "present perfect",
+  "order": 13
+ },
+ {
+  "id": "p14",
+  "level": "B1",
+  "prompt": "If it rains, we ___ at home.",
+  "options": [
+   "stay",
+   "will stay",
+   "would stay"
+  ],
+  "answerIndex": 1,
+  "topic": "first conditional",
+  "order": 14
+ },
+ {
+  "id": "p15",
+  "level": "B1",
+  "prompt": "You ___ wear a seat belt. It is the law.",
+  "options": [
+   "must",
+   "mustn't",
+   "don't have to"
+  ],
+  "answerIndex": 0,
+  "topic": "modals",
+  "order": 15
+ },
+ {
+  "id": "p16",
+  "level": "B1",
+  "prompt": "I am not used to ___ up early.",
+  "options": [
+   "get",
+   "getting",
+   "got"
+  ],
+  "answerIndex": 1,
+  "topic": "be used to",
+  "order": 16
+ },
+ {
+  "id": "p17",
+  "level": "B1",
+  "prompt": "She asked me where ___.",
+  "options": [
+   "I live",
+   "do I live",
+   "did I live"
+  ],
+  "answerIndex": 0,
+  "topic": "indirect questions",
+  "order": 17
+ },
+ {
+  "id": "p18",
+  "level": "B1",
+  "prompt": "He is the man ___ lives next door.",
+  "options": [
+   "who",
+   "which",
+   "whose"
+  ],
+  "answerIndex": 0,
+  "topic": "relative clauses",
+  "order": 18
+ },
+ {
+  "id": "p19",
+  "level": "B2",
+  "prompt": "If I ___ rich, I would travel the world.",
+  "options": [
+   "am",
+   "were",
+   "will be"
+  ],
+  "answerIndex": 1,
+  "topic": "second conditional",
+  "order": 19
+ },
+ {
+  "id": "p20",
+  "level": "B2",
+  "prompt": "The report ___ by the team yesterday.",
+  "options": [
+   "wrote",
+   "was written",
+   "has wrote"
+  ],
+  "answerIndex": 1,
+  "topic": "passive",
+  "order": 20
+ },
+ {
+  "id": "p21",
+  "level": "B2",
+  "prompt": "She said she ___ tired.",
+  "options": [
+   "is",
+   "was",
+   "will be"
+  ],
+  "answerIndex": 1,
+  "topic": "reported speech",
+  "order": 21
+ },
+ {
+  "id": "p22",
+  "level": "B2",
+  "prompt": "By next year, I ___ my degree.",
+  "options": [
+   "will finish",
+   "will have finished",
+   "finish"
+  ],
+  "answerIndex": 1,
+  "topic": "future perfect",
+  "order": 22
+ },
+ {
+  "id": "p23",
+  "level": "B2",
+  "prompt": "I'd rather you ___ here.",
+  "options": [
+   "don't smoke",
+   "didn't smoke",
+   "won't smoke"
+  ],
+  "answerIndex": 1,
+  "topic": "would rather",
+  "order": 23
+ },
+ {
+  "id": "p24",
+  "level": "B2",
+  "prompt": "Despite ___ tired, she finished the race.",
+  "options": [
+   "being",
+   "was",
+   "she was"
+  ],
+  "answerIndex": 0,
+  "topic": "despite + -ing",
+  "order": 24
+ },
+ {
+  "id": "p25",
+  "level": "C1",
+  "prompt": "If I ___ known, I would have helped.",
+  "options": [
+   "have",
+   "had",
+   "would have"
+  ],
+  "answerIndex": 1,
+  "topic": "third conditional",
+  "order": 25
+ },
+ {
+  "id": "p26",
+  "level": "C1",
+  "prompt": "Never ___ such a beautiful view.",
+  "options": [
+   "I have seen",
+   "have I seen",
+   "I saw"
+  ],
+  "answerIndex": 1,
+  "topic": "inversion",
+  "order": 26
+ },
+ {
+  "id": "p27",
+  "level": "C1",
+  "prompt": "I wish I ___ harder last year.",
+  "options": [
+   "studied",
+   "had studied",
+   "would study"
+  ],
+  "answerIndex": 1,
+  "topic": "wish",
+  "order": 27
+ },
+ {
+  "id": "p28",
+  "level": "C1",
+  "prompt": "Not only ___ late, but he also forgot the documents.",
+  "options": [
+   "he arrived",
+   "did he arrive",
+   "he did arrive"
+  ],
+  "answerIndex": 1,
+  "topic": "inversion",
+  "order": 28
+ },
+ {
+  "id": "p29",
+  "level": "C1",
+  "prompt": "Hardly had she sat down ___ the phone rang.",
+  "options": [
+   "than",
+   "when",
+   "that"
+  ],
+  "answerIndex": 1,
+  "topic": "inversion (hardly...when)",
+  "order": 29
+ },
+ {
+  "id": "p30",
+  "level": "C1",
+  "prompt": "It is high time we ___ the problem seriously.",
+  "options": [
+   "take",
+   "took",
+   "are taking"
+  ],
+  "answerIndex": 1,
+  "topic": "it's time + past",
+  "order": 30
+ }
+]
