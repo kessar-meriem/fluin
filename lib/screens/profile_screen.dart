@@ -91,10 +91,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   switch (value) {
                     case 'sessions':
                       _open(const LocalStudySessionsScreen());
+                      break;
                     case 'progress':
                       _open(const ProgressHistoryScreen());
+                      break;
                     case 'privacy':
                       _open(const PrivacyDataScreen());
+                      break;
                   }
                 },
                 itemBuilder: (context) => const [
