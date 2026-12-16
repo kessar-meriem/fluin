@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../core/constants.dart';
 import '../models/placement_result.dart';
@@ -103,10 +104,20 @@ class _PlacementResultViewState extends State<PlacementResultView> {
         throw Exception('Le niveau calculé par le serveur ne correspond pas au résultat affiché.');
       }
 
-      // Le backend enregistre le résultat avec Firebase Admin. On confirme aussi
-      // le niveau sur le document utilisateur côté client afin que le StreamBuilder
-      // d'AuthGate détecte immédiatement placementCompleted=true et ouvre le dashboard.
-      await FirestoreService.instance.saveLevel(widget.level);
+      // Le backend utilise Firebase Admin pour enregistrer level et
+      // placementCompleted=true. Les règles Firestore interdisent volontairement
+      // au client de modifier ces deux champs : ne pas appeler saveLevel() ici.
+      final profile = await FirestoreService.instance
+          .watchUserProfile(FirebaseAuth.instance.currentUser!.uid)
+          .first;
+      final profileData = profile.data();
+      if (!profile.exists || profileData?['placementCompleted'] != true) {
+        throw Exception(
+          'Le serveur a enregistré le résultat, mais placementCompleted '
+          'est encore false dans Firestore. Vérifie la configuration Firebase '
+          'du backend et de l’application.',
+        );
+      }
       await FirestoreService.instance.touchStreak();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
