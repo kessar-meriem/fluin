@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../services/audio_service.dart';
 import '../services/firestore_service.dart';
 import '../services/notification_service.dart';
 import '../services/settings_controller.dart';
@@ -19,19 +18,7 @@ class PrivacyDataScreen extends StatefulWidget {
 }
 
 class _PrivacyDataScreenState extends State<PrivacyDataScreen> {
-  int _cacheBytes = 0;
   bool _deleting = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _refreshCache();
-  }
-
-  Future<void> _refreshCache() async {
-    final bytes = await AudioService.instance.cacheSizeBytes();
-    if (mounted) setState(() => _cacheBytes = bytes);
-  }
 
   void _message(String text) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -149,24 +136,6 @@ class _PrivacyDataScreenState extends State<PrivacyDataScreen> {
         child: ListView(
           padding: const EdgeInsets.all(AppDimensions.padding),
           children: [
-            _Section(
-              title: 'Sur cet appareil',
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Audios téléchargés'),
-                subtitle: Text(
-                  '${(_cacheBytes / 1024).toStringAsFixed(0)} Ko',
-                ),
-                trailing: TextButton(
-                  onPressed: () async {
-                    await AudioService.instance.clearCache();
-                    await _refreshCache();
-                  },
-                  child: const Text('Vider'),
-                ),
-              ),
-            ),
-            const SizedBox(height: AppDimensions.spaceM),
             _Section(
               title: 'Tes données',
               child: Text(

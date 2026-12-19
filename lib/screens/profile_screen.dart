@@ -4,7 +4,6 @@ import '../core/avatars.dart';
 import '../core/constants.dart';
 import '../l10n/app_localizations.dart';
 import '../models/user_profile.dart';
-import '../services/audio_service.dart';
 import '../services/firestore_service.dart';
 import '../services/settings_controller.dart';
 import '../theme/app_colors.dart';
@@ -13,6 +12,7 @@ import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 import 'account_details_screen.dart';
 import 'progress_history_screen.dart';
+import 'local_study_sessions_screen.dart';
 import 'change_password_screen.dart';
 import 'privacy_data_screen.dart';
 import '../theme/app_theme.dart';
@@ -31,19 +31,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   // Flux Firestore : le profil se met à jour en direct (série, mots, avatar…).
   late final Stream<UserProfile?> _profileStream =
   FirestoreService.instance.profileStream();
-
-  int _cacheBytes = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _refreshCache();
-  }
-
-  Future<void> _refreshCache() async {
-    final b = await AudioService.instance.cacheSizeBytes();
-    if (mounted) setState(() => _cacheBytes = b);
-  }
 
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -76,6 +63,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
   }
 
+  static const _menuTranslations = <String, Map<String, String>>{
+    'fr': {'menu': 'Menu', 'sessions': "Sessions d'étude", 'progress': 'Suivi pédagogique', 'privacy': 'Confidentialité et données'},
+    'en': {'menu': 'Menu', 'sessions': 'Study sessions', 'progress': 'Learning progress', 'privacy': 'Privacy and data'},
+    'ar': {'menu': 'القائمة', 'sessions': 'جلسات الدراسة', 'progress': 'التقدم التعليمي', 'privacy': 'الخصوصية والبيانات'},
+    'de': {'menu': 'Menü', 'sessions': 'Lernsitzungen', 'progress': 'Lernfortschritt', 'privacy': 'Datenschutz und Daten'},
+    'es': {'menu': 'Menú', 'sessions': 'Sesiones de estudio', 'progress': 'Progreso de aprendizaje', 'privacy': 'Privacidad y datos'},
+    'it': {'menu': 'Menu', 'sessions': 'Sessioni di studio', 'progress': 'Progresso di apprendimento', 'privacy': 'Privacy e dati'},
+    'pt': {'menu': 'Menu', 'sessions': 'Sessões de estudo', 'progress': 'Progresso de aprendizagem', 'privacy': 'Privacidade e dados'},
+    'ru': {'menu': 'Меню', 'sessions': 'Учебные занятия', 'progress': 'Учебный прогресс', 'privacy': 'Конфиденциальность и данные'},
+    'tr': {'menu': 'Menü', 'sessions': 'Çalışma oturumları', 'progress': 'Öğrenme ilerlemesi', 'privacy': 'Gizlilik ve veriler'},
+    'ja': {'menu': 'メニュー', 'sessions': '学習セッション', 'progress': '学習の進捗', 'privacy': 'プライバシーとデータ'},
+    'zh': {'menu': '菜单', 'sessions': '学习记录', 'progress': '学习进度', 'privacy': '隐私与数据'},
+  };
+
+  String _menuText(String key) =>
+      _menuTranslations[_settings.localeCode]?[key] ?? _menuTranslations['en']![key]!;
+
   static const _languages = {
     'en': 'English', 'fr': 'Français', 'de': 'Deutsch', 'es': 'Español',
     'it': 'Italiano', 'pt': 'Português', 'ru': 'Русский', 'tr': 'Türkçe',
@@ -95,7 +99,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
         final best = p.bestStreak > p.streak ? p.bestStreak : p.streak;
 
         return Scaffold(
-          appBar: AppBar(title: Text(l10n.profile)),
+          appBar: AppBar(
+            title: Text(l10n.profile),
+            actions: [
+              PopupMenuButton<String>(
+                tooltip: _menuText('menu'),
+                onSelected: (value) {
+                  switch (value) {
+                    case 'sessions':
+                      _open(const LocalStudySessionsScreen());
+                      break;
+                    case 'progress':
+                      _open(const ProgressHistoryScreen());
+                      break;
+                    case 'privacy':
+                      _open(const PrivacyDataScreen());
+                      break;
+                  }
+                },
+                itemBuilder: (context) => const [
+                  PopupMenuItem(value: 'sessions', child: ListTile(
+                    dense: true, leading: Icon(Icons.storage_outlined),
+                    title: Text(_menuText('sessions')))),
+                  PopupMenuItem(value: 'progress', child: ListTile(
+                    dense: true, leading: Icon(Icons.insights_outlined),
+                    title: Text(_menuText('progress')))),
+                  PopupMenuItem(value: 'privacy', child: ListTile(
+                    dense: true, leading: Icon(Icons.shield_outlined),
+                    title: Text(_menuText('privacy')))),
+                ],
+              ),
+            ],
+          ),
           body: ListenableBuilder(
             listenable: _settings,
             builder: (context, _) => ListView(padding: const EdgeInsets.all(AppDimensions.padding), children: [
@@ -191,15 +226,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       style: AppTextStyles.label.copyWith(color: AppColors.primary)),
                   onTap: _pickReminderTime,
                 ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.downloadedAudio),
-                subtitle: Text(l10n.audioSize((_cacheBytes / 1024).toStringAsFixed(0))),
-                trailing: TextButton(
-                  onPressed: () async { await AudioService.instance.clearCache(); _refreshCache(); },
-                  child: Text(l10n.clear),
-                ),
-              ),
               const Divider(height: 40),
               ListTile(
                 contentPadding: EdgeInsets.zero,
